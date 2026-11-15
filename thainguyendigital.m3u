@@ -39,6 +39,14 @@ https://fast-channel-stg.vtvdigital.vn/playout/channels/auto-du-lich-kham-pha/10
 https://fast-channel-stg.vtvdigital.vn/playout/channels/auto-suc-khoe-nguoi-gia/1080p/index.m3u8
 #EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1567858851389378580/1567911503028289658/VTVgo_logo.webp?ex=6aefe120&is=6aee8fa0&hm=7cfe7e8182728ea9e4ad2f719913b41138c2d810d24b2b30a7087231be72b6d1" group-title="VTV",VTV THIẾU NHI
 https://fast-channel-stg.vtvdigital.vn/playout/channels/auto-thieu-nhi/1080p/index.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1567858851389378580/1567911503028289658/VTVgo_logo.webp?ex=6aefe120&is=6aee8fa0&hm=7cfe7e8182728ea9e4ad2f719913b41138c2d810d24b2b30a7087231be72b6d1" group-title="VTV",VTV VUI VẺ
+https://fast-origin-stg.next.vtvdigital.vn/playout/releases/go-20261013/channels/auto-vui-ve/1080p/index.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1567858851389378580/1567911503028289658/VTVgo_logo.webp?ex=6aefe120&is=6aee8fa0&hm=7cfe7e8182728ea9e4ad2f719913b41138c2d810d24b2b30a7087231be72b6d1" group-title="VTV",VTVGO EVENT 1
+https://d2msoi9s9viefm.cloudfront.net/eplus-manifest.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1567858851389378580/1567911503028289658/VTVgo_logo.webp?ex=6aefe120&is=6aee8fa0&hm=7cfe7e8182728ea9e4ad2f719913b41138c2d810d24b2b30a7087231be72b6d1" group-title="VTV",VTVGO EVENT 2
+https://d2msoi9s9viefm.cloudfront.net/thoisu_vnvccs-manifest.m3u8
+#EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1567858851389378580/1567911503028289658/VTVgo_logo.webp?ex=6aefe120&is=6aee8fa0&hm=7cfe7e8182728ea9e4ad2f719913b41138c2d810d24b2b30a7087231be72b6d1" group-title="VTV",VTVGO EVENT 4
+https://vtvgolive-qt.vtvdigital.vn/livestream/wildlife-1080p50fps2.m3u8
 
 #EXTINF:-1 tvg-id="antv" tvg-name="antv" tvg-logo="https://i.imgur.com/JQUR4X6.png" group-title="Thiết Yếu",ANTV HD
 https://67tz1gnwrvxic.cmccdn.net/hls/ANNINHTV/index.m3u8
