@@ -2,8 +2,11 @@
 <html lang="vi" class="dark">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Song Cong Digital - TV</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#090d16">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Song Cong Digital - Xem TV Vuốt Dọc</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,59 +29,55 @@
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
 
   <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
     html, body {
       margin: 0;
       padding: 0;
-      width: 100%;
-      height: 100%;
-      min-height: 600px;
       background-color: #090d16;
       color: #f8fafc;
       font-family: 'Be Vietnam Pro', system-ui, sans-serif;
-      overflow: hidden;
+      overscroll-behavior: none;
       -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
-
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-    /* Tối ưu khung cuộn bên trong iframe Google Sites */
     .snap-feed {
-      width: 100%;
-      height: 100%;
-      overflow-y: auto;
+      height: 100dvh;
+      overflow-y: scroll;
       scroll-snap-type: y mandatory;
       scroll-behavior: smooth;
       -webkit-overflow-scrolling: touch;
-      touch-action: pan-y;
     }
-
     .snap-card {
+      height: 100dvh;
       width: 100%;
-      height: 100%;
-      min-height: 520px;
       scroll-snap-align: start;
       scroll-snap-stop: always;
       position: relative;
       overflow: hidden;
       background-color: #060910;
     }
-
     @keyframes pulse-live {
       0%, 100% { opacity: 1; transform: scale(1); }
       50% { opacity: 0.4; transform: scale(0.85); }
     }
     .animate-live { animation: pulse-live 1.4s infinite ease-in-out; }
     .video-fade { transition: opacity 0.3s ease; }
+    .pt-safe { padding-top: calc(var(--sat) + 0.65rem); }
+    .pb-safe { padding-bottom: calc(var(--sab) + 0.45rem); }
+    .pb-nav-space { padding-bottom: calc(var(--sab) + 4.75rem); }
   </style>
 </head>
-<body class="bg-surface-900 text-slate-100 antialiased">
+<body class="bg-surface-900 text-slate-100 antialiased overflow-hidden">
 
-  <div id="app-root" class="relative w-full max-w-lg mx-auto h-screen min-h-[560px] bg-surface-900 shadow-2xl overflow-hidden flex flex-col">
+  <div id="app-root" class="relative w-full max-w-lg mx-auto h-[100dvh] bg-surface-900 shadow-2xl overflow-hidden flex flex-col">
 
-    <!-- HEADER NỔI -->
-    <header id="top-bar" class="absolute top-0 inset-x-0 z-40 px-3 pt-2.5 pb-2 bg-gradient-to-b from-[#090d16]/95 via-[#090d16]/65 to-transparent pointer-events-none">
+    <!-- HEADER -->
+    <header id="top-bar" class="fixed top-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 pt-safe px-3 pb-2 bg-gradient-to-b from-[#090d16]/90 via-[#090d16]/55 to-transparent pointer-events-none">
       <div class="flex items-center justify-between gap-2 pointer-events-auto">
         <div class="flex items-center gap-2 min-w-0 bg-surface-800/80 backdrop-blur-md border border-white/10 rounded-full pl-1.5 pr-3 py-1">
           <div class="w-7 h-7 rounded-full bg-gradient-to-br from-emerald-500 to-cyan-500 flex items-center justify-center shrink-0">
@@ -94,17 +93,14 @@
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button id="btn-quality-mode" type="button"
-            class="h-8 px-2.5 rounded-full bg-surface-800/85 border border-white/10 text-[11px] font-semibold text-cyan-300 flex items-center gap-1 active:scale-95 transition">
+          <button id="btn-quality-mode" type="button" class="h-8 px-2.5 rounded-full bg-surface-800/85 border border-white/10 text-[11px] font-semibold text-cyan-300 flex items-center gap-1 active:scale-95 transition">
             <i class="ph-fill ph-lightning text-xs"></i>
             <span id="quality-mode-label">Tự động</span>
           </button>
-          <button id="btn-open-quick-search" type="button"
-            class="w-8 h-8 rounded-full bg-surface-800/85 border border-white/10 text-slate-100 flex items-center justify-center active:scale-95 transition">
+          <button id="btn-open-quick-search" type="button" class="w-8 h-8 rounded-full bg-surface-800/85 border border-white/10 text-slate-100 flex items-center justify-center active:scale-95 transition">
             <i class="ph ph-magnifying-glass text-base"></i>
           </button>
-          <button id="btn-reload-m3u" type="button"
-            class="w-8 h-8 rounded-full bg-surface-800/85 border border-white/10 text-slate-100 flex items-center justify-center active:scale-95 transition">
+          <button id="btn-reload-m3u" type="button" class="w-8 h-8 rounded-full bg-surface-800/85 border border-white/10 text-slate-100 flex items-center justify-center active:scale-95 transition">
             <i id="icon-reload-m3u" class="ph ph-arrows-clockwise text-base"></i>
           </button>
         </div>
@@ -114,7 +110,7 @@
     </header>
 
     <!-- TAB 1: LƯỚT KÊNH -->
-    <main id="tab-swipe" class="relative w-full h-full flex-1 overflow-hidden">
+    <main id="tab-swipe" class="relative w-full h-[100dvh] flex-1">
       <div id="snap-feed" class="snap-feed no-scrollbar">
         <div class="snap-card flex flex-col items-center justify-center px-6 text-center bg-surface-900">
           <div class="w-14 h-14 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center mb-3">
@@ -127,7 +123,7 @@
     </main>
 
     <!-- TAB 2: DANH SÁCH KÊNH -->
-    <section id="tab-list" class="hidden absolute inset-0 w-full h-full overflow-y-auto no-scrollbar bg-surface-900 pt-24 pb-20 px-3.5">
+    <section id="tab-list" class="hidden w-full h-[100dvh] overflow-y-auto no-scrollbar bg-surface-900 pt-24 pb-nav-space px-3.5">
       <div class="relative mb-3">
         <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
         <input id="list-search-input" type="text" placeholder="Tìm tên kênh..."
@@ -145,7 +141,7 @@
     </section>
 
     <!-- TAB 3: LỊCH PHÁT -->
-    <section id="tab-epg" class="hidden absolute inset-0 w-full h-full overflow-y-auto no-scrollbar bg-surface-900 pt-24 pb-20 px-4 space-y-3">
+    <section id="tab-epg" class="hidden w-full h-[100dvh] overflow-y-auto no-scrollbar bg-surface-900 pt-24 pb-nav-space px-4 space-y-3">
       <div class="p-4 rounded-2xl bg-surface-800 border border-emerald-500/25">
         <h2 class="text-sm font-bold text-white">Lịch phát sóng chính thức</h2>
         <p class="text-xs text-slate-300 mt-1">Tra cứu lịch chiếu trực tiếp từ 3 cổng thông tin chính thống.</p>
@@ -177,8 +173,8 @@
     </section>
 
     <!-- MODAL TÌM NHANH -->
-    <div id="quick-search-modal" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-16 px-3">
-      <div class="w-full max-w-md bg-surface-800 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[70%]">
+    <div id="quick-search-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-start justify-center pt-16 px-3">
+      <div class="w-full max-w-md bg-surface-800 border border-slate-700 rounded-3xl overflow-hidden shadow-2xl flex flex-col max-h-[70dvh]">
         <div class="p-3 border-b border-slate-700 flex items-center gap-2">
           <i class="ph ph-magnifying-glass text-slate-400 text-lg pl-1"></i>
           <input id="quick-search-input" type="text" placeholder="Nhập tên kênh để chuyển ngay..."
@@ -192,10 +188,10 @@
     </div>
 
     <!-- TOAST -->
-    <div id="toast" class="hidden absolute top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-surface-800 border border-emerald-500/40 text-xs font-medium text-white shadow-xl whitespace-nowrap"></div>
+    <div id="toast" class="hidden fixed top-24 left-1/2 -translate-x-1/2 z-50 px-4 py-1.5 rounded-full bg-surface-800 border border-emerald-500/40 text-xs font-medium text-white shadow-xl whitespace-nowrap"></div>
 
     <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
-    <nav class="absolute bottom-0 inset-x-0 z-40 px-2 pb-2 pt-1 bg-gradient-to-t from-[#090d16] via-[#090d16]/95 to-transparent">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-lg z-40 pb-safe px-2 pt-1.5 bg-gradient-to-t from-[#090d16] via-[#090d16]/95 to-transparent">
       <div class="bg-surface-800/95 backdrop-blur-xl border border-white/10 rounded-2xl px-1 py-1.5 flex items-center justify-around shadow-2xl">
         <button data-tab="swipe" class="nav-btn flex-1 flex flex-col items-center gap-0.5 py-1 text-emerald-400">
           <i class="ph-fill ph-play-circle text-xl"></i>
@@ -217,18 +213,13 @@
     const M3U_SOURCE_URL = 'https://raw.githubusercontent.com/duoghong952-web/thainguyendigital/refs/heads/main/thainguyendigital.m3u';
     const FAV_STORAGE_KEY = 'scd_favorite_channels_v1';
 
-    // Bộ nhớ an toàn cho iframe Google Sites (tránh lỗi crash localStorage)
     function safeLoadFavs() {
-      try {
-        return new Set(JSON.parse(window.localStorage.getItem(FAV_STORAGE_KEY) || '[]'));
-      } catch (e) {
-        return new Set();
-      }
+      try { return new Set(JSON.parse(window.localStorage.getItem(FAV_STORAGE_KEY) || '[]')); }
+      catch (e) { return new Set(); }
     }
     function safeSaveFavs(favSet) {
-      try {
-        window.localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...favSet]));
-      } catch (e) {}
+      try { window.localStorage.setItem(FAV_STORAGE_KEY, JSON.stringify([...favSet])); }
+      catch (e) {}
     }
 
     const FALLBACK_CHANNELS = [
@@ -295,7 +286,7 @@
       document.querySelectorAll('[data-fav-url]').forEach(btn => {
         if (btn.getAttribute('data-fav-url') === url) {
           const icon = btn.querySelector('i');
-          if (icon) icon.className = isFav ? 'ph-fill ph-heart text-xl text-rose-500' : 'ph ph-heart text-xl text-white';
+          if (icon) icon.className = isFav ? 'ph-fill ph-heart text-lg text-rose-500' : 'ph ph-heart text-lg text-white';
         }
       });
     }
@@ -338,8 +329,8 @@
         const parsed = parseM3U(text);
         if (!parsed.length) throw new Error('Trống');
         allChannels = parsed;
-        headerStatusText.textContent = `${allChannels.length} kênh`;
-        showToast(`Đã tải ${allChannels.length} kênh`);
+        headerStatusText.textContent = allChannels.length + ' kênh';
+        showToast('Đã tải ' + allChannels.length + ' kênh');
       } catch (err) {
         if (allChannels.length === 0) allChannels = FALLBACK_CHANNELS;
         headerStatusText.textContent = 'Dự phòng';
@@ -354,7 +345,7 @@
     function getGroupList() {
       const unique = [...new Set(allChannels.map(c => c.group))];
       return [
-        { key: 'ALL', label: `Tất cả (${allChannels.length})` },
+        { key: 'ALL', label: 'Tất cả (' + allChannels.length + ')' },
         { key: 'FAV', label: '♥ Yêu thích' },
         ...unique.map(g => ({ key: g, label: g }))
       ];
@@ -364,7 +355,7 @@
       const groups = getGroupList();
       const buildHtml = (compact) => groups.map(g => {
         const active = g.key === selectedGroup;
-        return `<button type="button" data-group="${escapeHtml(g.key)}" class="${compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs'} rounded-full font-semibold whitespace-nowrap border ${active ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-surface-800/85 text-slate-200 border-white/10'}">${escapeHtml(g.label)}</button>`;
+        return '<button type="button" data-group="' + escapeHtml(g.key) + '" class="' + (compact ? 'px-2.5 py-1 text-[11px]' : 'px-3 py-1.5 text-xs') + ' rounded-full font-semibold whitespace-nowrap border ' + (active ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-surface-800/85 text-slate-200 border-white/10') + '">' + escapeHtml(g.label) + '</button>';
       }).join('');
       swipeGroupPills.innerHTML = buildHtml(true);
       listGroupPills.innerHTML = buildHtml(false);
@@ -406,7 +397,7 @@
 
     function scrollToCard(idx) {
       if (idx < 0 || idx >= filteredSwipeChannels.length) return;
-      const card = snapFeed.querySelector(`.snap-card[data-index="${idx}"]`);
+      const card = snapFeed.querySelector('.snap-card[data-index="' + idx + '"]');
       if (card) {
         card.scrollIntoView({ behavior: 'smooth', block: 'start' });
         playCardAtIndex(idx);
@@ -418,16 +409,11 @@
       if (cardObserver) cardObserver.disconnect();
 
       if (!filteredSwipeChannels.length) {
-        snapFeed.innerHTML = `<div class="snap-card flex flex-col items-center justify-center px-6 text-center"><p class="text-sm font-bold text-white">Chưa có kênh trong mục này</p></div>`;
+        snapFeed.innerHTML = '<div class="snap-card flex flex-col items-center justify-center px-6 text-center"><p class="text-sm font-bold text-white">Chưa có kênh trong mục này</p></div>';
         return;
       }
 
       snapFeed.innerHTML = filteredSwipeChannels.map((ch, idx) => {
         const isFav = favoriteUrls.has(ch.url);
         const logoImg = ch.logo
-          ? `<img src="${escapeHtml(ch.logo)}" loading="lazy" onerror="this.style.display='none'" class="w-full h-full object-contain p-1">`
-          : `<i class="ph-fill ph-television text-2xl text-emerald-400"></i>`;
-
-        return `
-          <article class="snap-card" data-index="${idx}">
-            <div clas
+          ? '<img src="' + escapeHtml(ch.logo) + '" loading="lazy" onerror="this.s
