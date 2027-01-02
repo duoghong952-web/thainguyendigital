@@ -59,6 +59,9 @@ https://d2msoi9s9viefm.cloudfront.net/thoisu_vnvccs-manifest.m3u8
 #EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1567858851389378580/1567911503028289658/VTVgo_logo.webp?ex=6aefe120&is=6aee8fa0&hm=7cfe7e8182728ea9e4ad2f719913b41138c2d810d24b2b30a7087231be72b6d1" group-title="VTV",VTVGO EVENT 4
 https://vtvgolive-qt.vtvdigital.vn/livestream/wildlife-1080p50fps2.m3u8
 
+#EXTINF:-1 tvg-logo="https://cdn.discordapp.com/attachments/1546744617771470848/1587770133940805743/1792933466536.png?ex=6b39716b&is=6b381feb&hm=635ec3dca0f2d13b70fc3ef4d88e302cf75aa5a62c2faf9cfb0685deec35f45f&" group-title="TEST",SCD 4K
+https://files.catbox.moe/k9g3fl.mp4
+
 #EXTINF:-1 tvg-id="antv" tvg-name="antv" tvg-logo="https://i.imgur.com/JQUR4X6.png" group-title="Thiết Yếu",ANTV HD
 https://freem3u.xyz/api/live/play.m3u8?vid=20
 #EXTINF:-1 tvg-id="qpvn" tvg-name="qpvn" tvg-logo="https://i.imgur.com/gW6btoz.png" group-title="Thiết Yếu",QPVN HD
